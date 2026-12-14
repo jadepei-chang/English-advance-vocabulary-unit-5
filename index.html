@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5｜英文單字音檔</title>
+<style>
+body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:#fff7f9;color:#333}
+header{background:linear-gradient(135deg,#ffb7c5,#ffd9a0);padding:30px 20px;text-align:center}
+h1{margin:0 0 6px;font-size:1.5rem} header p{margin:0;color:#6b4a3a}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h2{font-size:1.1rem;margin:28px 0 12px;padding-left:10px;border-left:5px solid #ff8fab}
+.card{background:#fff;border:1px solid #f3d9de;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.word{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.num{display:inline-block;background:#ff8fab;color:#fff;border-radius:999px;min-width:2em;text-align:center;padding:0 .45em;margin-right:.5em;font-size:.85rem}
+audio{width:100%}
+</style>
+</head>
+<body>
+<header><h1>🌸 Unit 5 大考必勝單字</h1><p>英文單字音檔｜點播放，跟著唸三次</p></header>
+<main id="list"></main>
+<script>
+const groups=[["Unit 5", [["repetition", "01-repetition.mp3"], ["chore", "02-chore.mp3"], ["formation", "03-formation.mp3"], ["idiom", "04-idiom.mp3"], ["grammar", "05-grammar.mp3"], ["syllable", "06-syllable.mp3"], ["forecast", "07-forecast.mp3"], ["parachute", "08-parachute.mp3"], ["category", "09-category.mp3"], ["cube", "10-cube.mp3"], ["merit", "11-merit.mp3"], ["accent", "12-accent.mp3"], ["bin", "13-bin.mp3"], ["burglar", "14-burglar.mp3"], ["blade", "15-blade.mp3"], ["orientation", "16-orientation.mp3"], ["greed", "17-greed.mp3"], ["dominate", "18-dominate.mp3"], ["retain", "19-retain.mp3"], ["adapt", "20-adapt.mp3"], ["bounce", "21-bounce.mp3"], ["distribute", "22-distribute.mp3"], ["ensure", "23-ensure.mp3"], ["impose", "24-impose.mp3"], ["scoop", "25-scoop.mp3"], ["blush", "26-blush.mp3"], ["tempt", "27-tempt.mp3"], ["wreck", "28-wreck.mp3"], ["spark", "29-spark.mp3"], ["abuse", "30-abuse.mp3"], ["verbal", "31-verbal.mp3"], ["intimate", "32-intimate.mp3"], ["elastic", "33-elastic.mp3"], ["damp", "34-damp.mp3"], ["concrete", "35-concrete.mp3"], ["divine", "36-divine.mp3"], ["furious", "37-furious.mp3"], ["vital", "38-vital.mp3"], ["urgent", "39-urgent.mp3"], ["elsewhere", "40-elsewhere.mp3"]]]];
+let n=0,html="";
+for(const [title,words] of groups){
+  html+="<h2>"+title+"</h2>";
+  for(const [word,file] of words){
+    n++;
+    html+='<div class="card"><div class="word"><span class="num">'+String(n).padStart(2,"0")+'</span>'+word+'</div><audio controls preload="none" src="'+file+'"></audio></div>';
+  }
+}
+document.getElementById("list").innerHTML=html;
+</script>
+</body>
+</html>
